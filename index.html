@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Space — Cosmic Science Observatory</title>
+    <!-- Google Fonts: Space Grotesk, Inter, & JetBrains Mono for Sci-Fi Telemetry -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. COSMIC & SCIENCE DESIGN TOKENS
+        ========================================================= */
+        :root {
+            color-scheme: dark;
+
+            /* Deep Space Observatory Default Palette */
+            --bg: #050814;
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(0, 242, 254, 0.08) 0%, transparent 45%),
+                           radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.09) 0%, transparent 50%),
+                           radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 55%),
+                           #050814;
+            --surface: rgba(12, 19, 38, 0.72);
+            --surface-hover: rgba(20, 31, 60, 0.84);
+            --surface-elevated: rgba(16, 26, 52, 0.88);
+            --text: #eef4ff;
+            --muted: #8a9fc2;
+            --border: rgba(0, 242, 254, 0.18);
+            --border-strong: rgba(0, 242, 254, 0.45);
+            --track: rgba(255, 255, 255, 0.08);
+
+            /* Science Subject Accents */
+            --cyan: #00f2fe;
+            --cyan-glow: rgba(0, 242, 254, 0.35);
+            --violet: #a855f7;
+            --violet-glow: rgba(168, 85, 247, 0.35);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.35);
+            --amber: #f59e0b;
+            --danger: #f43f5e;
+
+            --accent: var(--cyan);
+            --spotlight-color: rgba(0, 242, 254, 0.13);
+            --grid-line: rgba(0, 242, 254, 0.035);
+
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            --shadow-card: 0 12px 34px -8px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(0, 242, 254, 0.08);
+        }
+
+        /* Solar Observatory Light Mode */
+        body.light {
+            color-scheme: light;
+
+            --bg: #eef3fb;
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.1) 0%, transparent 45%),
+                           radial-gradient(circle at 85% 25%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+                           radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.08) 0%, transparent 55%),
+                           #eef3fb;
+            --surface: rgba(255, 255, 255, 0.82);
+            --surface-hover: rgba(244, 248, 255, 0.96);
+            --surface-elevated: rgba(255, 255, 255, 0.95);
+            --text: #0d172a;
+            --muted: #52637a;
+            --border: rgba(2, 132, 199, 0.22);
+            --border-strong: rgba(2, 132, 199, 0.55);
+            --track: rgba(13, 23, 42, 0.1);
+
+            --cyan: #0284c7;
+            --cyan-glow: rgba(2, 132, 199, 0.25);
+            --violet: #7c3aed;
+            --violet-glow: rgba(124, 58, 237, 0.25);
+            --emerald: #059669;
+            --emerald-glow: rgba(5, 150, 105, 0.25);
+            --amber: #d97706;
+
+            --accent: var(--cyan);
+            --spotlight-color: rgba(2, 132, 199, 0.1);
+            --grid-line: rgba(2, 132, 199, 0.05);
+            --shadow-card: 0 12px 30px -10px rgba(15, 23, 42, 0.12), 0 0 1px 1px rgba(2, 132, 199, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 28px;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+
+        /* Subtle Science Telemetry Blueprint Grid Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
+            -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
+        }
+
+        /* Interactive Starfield & Constellation Canvas */
+        #space-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        ::selection {
+            background: var(--cyan);
+            color: #030712;
+        }
+
+        /* =========================================================
+           2. MAIN LAYOUT & TELEMETRY TYPOGRAPHY
+        ========================================================= */
+        .dashboard {
+            position: relative;
+            z-index: 1;
+            width: min(1140px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 44px 0 36px;
+        }
+
+        .section {
+            margin-top: 52px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13.5px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .telemetry-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(0, 242, 254, 0.07);
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .small-label {
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            backdrop-filter: blur(8px);
+        }
+
+        /* =========================================================
+           3. INTERACTIVE HOVER SPOTLIGHT & HUD BRACKETS
+        ========================================================= */
+        .interactive-card {
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Mouse-Tracking Radial Spotlight Overlay */
+        .interactive-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+                var(--spotlight-color),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .interactive-card:hover::before {
+            opacity: 1;
+        }
+
+        /* HUD Corner Bracket Accents on Hover */
+        .interactive-card::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: calc(var(--radius) - 5px);
+            border: 1px dashed transparent;
+            pointer-events: none;
+            transition: border-color 0.35s ease, transform 0.35s ease;
+            z-index: 0;
+        }
+
+        .interactive-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================================================
+           4. HEADER, MISSION CLOCK & WARP CONTROLS
+        ========================================================= */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 24px 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Laser Line Accent */
+        .header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), var(--emerald), transparent);
+            opacity: 0.85;
+        }
+
+        .brand h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(26px, 4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            line-height: 1.15;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--text) 30%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand h1 span {
+            color: var(--cyan);
+            -webkit-text-fill-color: var(--cyan);
+            text-shadow: 0 0 16px var(--cyan-glow);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .clock-box {
+            text-align: right;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        body.light .clock-box {
+            background: rgba(2, 132, 199, 0.05);
+        }
+
+        .label {
+            display: block;
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+        }
+
+        #clock {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 22px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            line-height: 1.35;
+            text-shadow: 0 0 14px var(--cyan-glow);
+        }
+
+        #date {
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+        }
+
+        /* Interactive Warp Drive Button & Theme Button */
+        .warp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 42px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface-elevated);
+            color: var(--text);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warp-button:hover,
+        .warp-button.is-warping {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            box-shadow: 0 0 20px var(--cyan-glow), inset 0 0 10px var(--cyan-glow);
+            transform: translateY(-2px);
+        }
+
+        .warp-button .warp-icon {
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .warp-button:hover .warp-icon,
+        .warp-button.is-warping .warp-icon {
+            transform: scale(1.25) rotate(18deg);
+        }
+
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--surface-elevated);
+            font-size: 17px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            box-shadow: 0 0 18px var(--cyan-glow);
+            transform: rotate(-25deg) scale(1.08);
+        }
+
+        /* =========================================================
+           5. SECTION HEADINGS
+        ========================================================= */
+        .section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            margin-top: 6px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+        }
+
+        /* =========================================================
+           6. SUBJECT CARDS (3D TILT + ORBITING ICONS + NEON HOVER)
+        ========================================================= */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            perspective: 1100px;
+        }
+
+        .subject-card {
+            --card-accent: var(--cyan);
+            --card-glow: var(--cyan-glow);
+            --spotlight-color: rgba(0, 242, 254, 0.15);
+
+            min-width: 0;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition:
+                transform 0.25s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+        }
+
+        /* Specific Science Discipline Color Themes */
+        .subject-card1 {
+            --card-accent: var(--cyan);
+            --card-glow: var(--cyan-glow);
+            --spotlight-color: rgba(0, 242, 254, 0.16);
+        }
+
+        .subject-card2 {
+            --card-accent: var(--violet);
+            --card-glow: var(--violet-glow);
+            --spotlight-color: rgba(168, 85, 247, 0.16);
+        }
+
+        .subject-card3 {
+            --card-accent: var(--emerald);
+            --card-glow: var(--emerald-glow);
+            --spotlight-color: rgba(16, 185, 129, 0.16);
+        }
+
+        .subject-card:hover {
+            border-color: var(--card-accent);
+            background: var(--surface-hover);
+            box-shadow:
+                0 18px 40px -12px rgba(0, 0, 0, 0.7),
+                0 0 24px -4px var(--card-glow);
+        }
+
+        .subject-card:hover::after {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .subject-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        /* Science Icon with Animated Atomic Orbit Ring */
+        .subject-icon {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--card-accent);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        /* Orbiting Ring on Hover */
+        .subject-icon::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 15px;
+            border: 1.5px dashed var(--card-accent);
+            opacity: 0;
+            transform: scale(0.85) rotate(0deg);
+            transition: opacity 0.35s ease, transform 0.5s ease;
+        }
+
+        .subject-card:hover .subject-icon {
+            border-color: var(--card-accent);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 20px var(--card-glow);
+            transform: scale(1.08) translateZ(12px);
+        }
+
+        .subject-card:hover .subject-icon::before {
+            opacity: 0.75;
+            transform: scale(1) rotate(90deg);
+        }
+
+        .subject-number {
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .subject-number {
+            border-color: var(--card-accent);
+            color: var(--card-accent);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .subject-card h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .subject-card:hover h3 {
+            color: var(--card-accent);
+            transform: translateX(3px);
+        }
+
+        .subject-card > p {
+            min-height: 40px;
+            color: var(--muted);
+            font-size: 12.5px;
+            margin-top: 6px;
+        }
+
+        /* Plasma Progress Track & Shimmer Fill */
+        .progress-track,
+        .overall-track {
+            height: 7px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--track);
+            position: relative;
+        }
+
+        .progress-track {
+            margin-top: 20px;
+        }
+
+        .progress-fill,
+        #overall-progress {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--cyan), #38bdf8);
+            box-shadow: 0 0 12px var(--cyan-glow);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .physics-fill {
+            background: linear-gradient(90deg, var(--violet), #ec4899);
+            box-shadow: 0 0 12px var(--violet-glow);
+        }
+
+        .programming-fill {
+            background: linear-gradient(90deg, var(--emerald), #34d399);
+            box-shadow: 0 0 12px var(--emerald-glow);
+        }
+
+        #overall-progress {
+            background: linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10.5px;
+        }
+
+        .subject-percent {
+            color: var(--card-accent);
+            font-weight: 700;
+        }
+
+        .subject-link {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .subject-link,
+        .subject-link:hover {
+            border-color: var(--card-accent);
+            background: var(--card-accent);
+            color: #030712;
+            box-shadow: 0 0 18px var(--card-glow);
+        }
+
+        /* =========================================================
+           7. SUBJECT SYLLABUS PANELS (MATH, PHYSICS, PROGRAMMING)
+        ========================================================= */
+        .math-subject,
+        .phy-subject,
+        .programming-subject {
+            display: none;
+            margin-top: 44px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow-card);
+            animation: panelLaunch 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes panelLaunch {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .math-subject {
+            --panel-accent: var(--cyan);
+            --panel-glow: var(--cyan-glow);
+        }
+
+        .phy-subject {
+            --panel-accent: var(--violet);
+            --panel-glow: var(--violet-glow);
+        }
+
+        .programming-subject {
+            --panel-accent: var(--emerald);
+            --panel-glow: var(--emerald-glow);
+        }
+
+        .math-subject.is-visible,
+        .phy-subject.is-visible,
+        .programming-subject.is-visible {
+            display: block;
+        }
+
+        .subject-detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .subject-detail-header .eyebrow {
+            color: var(--panel-accent);
+        }
+
+        .subject-detail-header h3 {
+            margin-top: 6px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 28px;
+            letter-spacing: -0.6px;
+        }
+
+        .detail-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .panel-live-telemetry {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.2);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            color: var(--panel-accent);
+        }
+
+        body.light .panel-live-telemetry {
+            background: rgba(2, 132, 199, 0.06);
+        }
+
+        .back-button {
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface-elevated);
+            padding: 9px 16px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .back-button:hover {
+            border-color: var(--panel-accent);
+            background: var(--panel-accent);
+            color: #030712;
+            box-shadow: 0 0 18px var(--panel-glow);
+            transform: translateX(-3px);
+        }
+
+        .subject-detail-description {
+            margin-top: 12px;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 13.5px;
+        }
+
+        .syllabus-section {
+            margin-top: 30px;
+        }
+
+        .syllabus-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--panel-accent);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .syllabus-section h4::before {
+            content: "◈";
+            font-size: 14px;
+        }
+
+        .syllabus-section h4::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-strong), transparent);
+        }
+
+        .subject-grid-math,
+        .subject-grid-physics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .subject-grid-physics .subject-container {
+            min-height: 100%;
+        }
+
+        .subject-grid-program {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        .subject-container {
+            display: grid;
+            align-content: start;
+            gap: 11px;
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface-elevated);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-container:hover {
+            border-color: var(--panel-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5), 0 0 18px -4px var(--panel-glow);
+        }
+
+        .subject-container .material {
+            margin-bottom: 6px;
+            color: var(--text);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            line-height: 1.45;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .subject-container .material::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--panel-accent);
+            opacity: 0.45;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .subject-container:hover .material::after {
+            opacity: 1;
+            box-shadow: 0 0 10px var(--panel-accent);
+        }
+
+        .syllabus-topic {
+            display: flex;
+            justify-content: center;
+            width: fit-content;
+            max-width: 100%;
+            margin-inline: auto;
+            margin-bottom: 6px;
+            padding: 10px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            transition: var(--transition);
+        }
+
+        .syllabus-topic:focus-within,
+        .syllabus-topic:hover {
+            border-color: var(--emerald);
+            box-shadow: 0 0 16px var(--emerald-glow);
+        }
+
+        .syllabus-topic-title {
+            width: max-content;
+            max-width: 100%;
+            min-width: 1ch;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .syllabus-topic-title:focus {
+            outline: none;
+        }
+
+        /* Interactive Hover on Syllabus Checklist Items */
+        .syllabus-task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-size: 12.5px;
+            cursor: pointer;
+            transition:
+                transform 0.22s ease,
+                border-color 0.22s ease,
+                background 0.22s ease,
+                box-shadow 0.22s ease;
+        }
+
+        .syllabus-task:hover {
+            transform: translateX(6px);
+            border-color: var(--panel-accent);
+            background: var(--surface-hover);
+            box-shadow: -4px 0 0 var(--panel-accent), 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .syllabus-task span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            transition: color 0.2s ease;
+        }
+
+        .syllabus-task input[type="checkbox"] {
+            flex: 0 0 17px;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--panel-accent);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .syllabus-task:hover input[type="checkbox"] {
+            transform: scale(1.18);
+        }
+
+        .syllabus-task input[type="checkbox"]:checked + span {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .syllabus-topic-input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-size: 12.5px;
+        }
+
+        .syllabus-topic-input:focus {
+            outline: none;
+        }
+
+        .syllabus-topic-input::placeholder {
+            color: var(--muted);
+        }
+
+        .syllabus-task input[type="checkbox"]:checked ~ .syllabus-topic-input {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        /* =========================================================
+           8. CURRENT FOCUS TELEMETRY SCANNER
+        ========================================================= */
+        .focus-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-top: 38px;
+            padding: 26px 28px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--surface-elevated), rgba(0, 242, 254, 0.06));
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .focus-panel:hover {
+            border-color: var(--cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.6), 0 0 24px -4px var(--cyan-glow);
+        }
+
+        .focus-main h2 {
+            margin-top: 8px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text);
+            transition: color 0.25s ease;
+        }
+
+        .focus-panel:hover .focus-main h2 {
+            color: var(--cyan);
+        }
+
+        .focus-main > p:last-child {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .focus-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .focus-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(0, 242, 254, 0.08);
+            color: var(--cyan);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+            animation: pulseRadar 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulseRadar {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.45);
+                opacity: 0.45;
+            }
+        }
+
+        .focus-jump-hint {
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .focus-panel:hover .focus-jump-hint {
+            color: var(--cyan);
+            transform: translateX(4px);
+        }
+
+        /* =========================================================
+           9. LEARNING ROADMAP (MISSION STAGES)
+        ========================================================= */
+        .roadmap-section {
+            margin-top: 56px;
+        }
+
+        .overall-track {
+            margin-top: -6px;
+            margin-bottom: 24px;
+        }
+
+        .roadmap-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .roadmap-card {
+            display: grid;
+            grid-template-columns: 50px minmax(0, 1fr);
+            align-items: start;
+            gap: 18px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            transition:
+                transform var(--transition),
+                border-color var(--transition),
+                box-shadow var(--transition),
+                background var(--transition);
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+            background: var(--surface-hover);
+            box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 22px -6px var(--cyan-glow);
+        }
+
+        .roadmap-card.target-highlight {
+            animation: stageHighlightPulse 1.5s ease;
+        }
+
+        @keyframes stageHighlightPulse {
+            0%, 100% {
+                box-shadow: var(--shadow-card);
+            }
+            40% {
+                border-color: var(--cyan);
+                box-shadow: 0 0 35px var(--cyan-glow), inset 0 0 20px var(--cyan-glow);
+            }
+        }
+
+        .stage-number {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 14px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .roadmap-card:hover .stage-number {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: scale(1.08) rotate(-4deg);
+            box-shadow: 0 0 16px var(--cyan-glow);
+        }
+
+        .stage-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stage-heading h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            transition: color 0.25s ease;
+        }
+
+        .roadmap-card:hover .stage-heading h3 {
+            color: var(--cyan);
+        }
+
+        .stage-status {
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            white-space: nowrap;
+        }
+
+        .stage-content > p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        .task-list {
+            display: grid;
+            gap: 9px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Interactive Hover on Roadmap Tasks */
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 8px 11px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text);
+            font-size: 12.5px;
+            cursor: pointer;
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .task:hover {
+            transform: translateX(6px);
+            border-color: var(--border-strong);
+            background: rgba(0, 242, 254, 0.08);
+            box-shadow: -3px 0 0 var(--cyan);
+        }
+
+        .task input {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--cyan);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .task:hover input {
+            transform: scale(1.18);
+        }
+
+        .task span {
+            transition: color 0.25s ease;
+        }
+
+        .task input:checked + span {
+            color: var(--muted);
+            text-decoration: line-through;
+            text-decoration-thickness: 1px;
+        }
+
+        /* Completed & In-Progress Roadmap States */
+        .roadmap-card.completed {
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .roadmap-card.completed .stage-number {
+            background: var(--emerald);
+            color: #030712;
+            border-color: var(--emerald);
+            box-shadow: 0 0 18px var(--emerald-glow);
+        }
+
+        .roadmap-card.completed .stage-status {
+            border-color: var(--emerald);
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .roadmap-card.in-progress {
+            border-color: rgba(0, 242, 254, 0.45);
+        }
+
+        .roadmap-card.in-progress .stage-number {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            box-shadow: 0 0 14px var(--cyan-glow);
+        }
+
+        .roadmap-card.in-progress .stage-status {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: rgba(0, 242, 254, 0.12);
+        }
+
+        /* =========================================================
+           10. FOOTER & CUSTOM SCI-FI MODAL (NO NATIVE CONFIRM)
+        ========================================================= */
+        .footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 52px;
+            padding: 22px 26px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            color: var(--muted);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+        }
+
+        .reset-button {
+            padding: 8px 14px;
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            border-radius: 8px;
+            background: rgba(244, 63, 94, 0.08);
+            color: #fb7185;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reset-button:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Telemetry Reset Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 6, 16, 0.78);
+            backdrop-filter: blur(8px);
+            display: none;
+            place-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-backdrop.is-open {
+            display: grid;
+        }
+
+        .modal-box {
+            width: min(420px, 100%);
+            padding: 26px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            background: var(--surface-elevated);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px var(--cyan-glow);
+            text-align: center;
+        }
+
+        .modal-box h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+            margin-top: 8px;
+        }
+
+        .modal-box p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .modal-btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .modal-btn.confirm-danger {
+            border-color: var(--danger);
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .modal-btn.confirm-danger:hover {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.55);
+        }
+
+        /* Quantum Stardust Burst Particles on Checkbox Click */
+        .quantum-particle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            animation: particleFly 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes particleFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.2);
+            }
+        }
+
+        /* =========================================================
+           11. RESPONSIVE DESIGN
+        ========================================================= */
+        @media (max-width: 900px) {
+            .subject-grid,
+            .roadmap-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .dashboard {
+                width: calc(100% - 28px);
+                padding-top: 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .clock-box {
+                text-align: left;
+            }
+
+            .subject-grid-math,
+            .subject-grid-physics,
+            .subject-grid-program {
+                grid-template-columns: 1fr;
+            }
+
+            .math-subject,
+            .phy-subject,
+            .programming-subject {
+                margin-top: 28px;
+                padding: 18px;
+            }
+
+            .focus-panel {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .focus-right {
+                align-items: flex-start;
+            }
+
+            .roadmap-card {
+                grid-template-columns: 40px minmax(0, 1fr);
+                gap: 14px;
+                padding: 18px;
+            }
+
+            .stage-number {
+                width: 38px;
+                height: 38px;
+            }
+
+            .stage-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INTERACTIVE SPACE STARFIELD & SCIENCE CONSTELLATION CANVAS -->
+    <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+    <div class="dashboard">
+
+        <!-- HEADER / OBSERVATORY COMMAND DECK -->
+        <header class="header interactive-card">
+            <div class="brand">
+                <p class="eyebrow">COSMIC OBSERVATORY // PERSONAL LEARNING SYSTEM</p>
+                <h1>MY LEARNING SPACE<span>.</span></h1>
+                <p class="subtitle">
+                    <span>Build knowledge. Test. Apply.</span>
+                    <span class="telemetry-badge">ORBITAL TELEMETRY: ACTIVE</span>
+                </p>
+            </div>
+
+            <div class="header-right">
+                <button id="warp-btn" class="warp-button" type="button" title="Engage Starfield Warp Drive">
+                    <span class="warp-icon">⚡</span>
+                    <span>WARP SPEED</span>
+                </button>
+
+                <div class="clock-box">
+                    <span class="label">MISSION TIME (LOCAL)</span>
+                    <div id="clock">00:00:00</div>
+                    <div id="date">Loading stardate...</div>
+                </div>
+
+                <button id="theme-toggle" class="theme-toggle"
+                        aria-label="Toggle space theme"
+                        title="Switch Deep Space / Solar Lab Mode">
+                    ☀
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTAINER -->
+        <div class="container">
+            <section class="section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR SUBJECTS / 03 SECTORS</p>
+                        <h2>Areas of Study</h2>
+                    </div>
+                    <span class="small-label">SCIENCE KNOWLEDGE BASE</span>
+                </div>
+
+                <div class="subject-grid">
+
+                    <!-- 01 MATHEMATICS -->
+                    <article class="subject-card subject-card1 interactive-card">
+                        <div class="subject-top">
+                            <span class="subject-icon">∑</span>
+                            <span class="subject-number">SECTOR 01</span>
+                        </div>
+                        <h3>Mathematics</h3>
+                        <p>Logic, structures, calculus &amp; spatial proofs</p>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="math-progress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>Telemetry sync</span>
+                            <span class="subject-percent" data-subject="math">0%</span>
+                        </div>
+                        <button class="subject-link" data-target="math">
+                            <span>OPEN SUBJECT</span>
+                            <span>↗</span>
+                        </button>
+                    </article>
+
+                    <!-- 02 PHYSICS -->
+                    <article class="subject-card subject-card2 interactive-card">
+                        <div class="subject-top">
+                            <span class="subject-icon">φ</span>
+                            <span class="subject-number">SECTOR 02</span>
+                        </div>
+                        <h3>Physics</h3>
+                        <p>Models, physical laws, relativity &amp; the universe</p>
+                        <div class="progress-track">
+                            <div class="progress-fill physics-fill" id="physics-progress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>Telemetry sync</span>
+                            <span class="subject-percent" data-subject="physics">0%</span>
+                        </div>
+                        <button class="subject-link" data-target="physics">
+                            <span>OPEN SUBJECT</span>
+                            <span>↗</span>
+                        </button>
+                    </article>
+
+                    <!-- 03 PROGRAMMING -->
+                    <article class="subject-card subject-card3 interactive-card">
+                        <div class="subject-top">
+                            <span class="subject-icon">&lt;/&gt;</span>
+                            <span class="subject-number">SECTOR 03</span>
+                        </div>
+                        <h3>Programming</h3>
+                        <p>Algorithms, computational systems &amp; simulation projects</p>
+                        <div class="progress-track">
+                            <div class="progress-fill programming-fill" id="programming-progress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>Telemetry sync</span>
+                            <span class="subject-percent" data-subject="programming">0%</span>
+                        </div>
+                        <button class="subject-link" data-target="programming">
+                            <span>OPEN SUBJECT</span>
+                            <span>↗</span>
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- CURRENT FOCUS SCANNER -->
+            <section class="focus-panel interactive-card" id="focus-scanner" title="Click to locate active roadmap stage">
+                <div class="focus-main">
+                    <p class="eyebrow">CURRENT MISSION FOCUS</p>
+                    <h2 id="focus-title">Choose your next topic.</h2>
+                    <p id="focus-description">
+                        Select an incomplete roadmap stage to begin.
+                    </p>
+                </div>
+                <div class="focus-right">
+                    <div class="focus-status">
+                        <span class="status-dot"></span>
+                        <span id="focus-status">READY TO LEARN</span>
+                    </div>
+                    <span class="focus-jump-hint">LOCATE ACTIVE STAGE ↗</span>
+                </div>
+            </section>
+
+            <!-- LEARNING ROADMAP -->
+            <section class="section roadmap-section" id="roadmap">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SCIENTIFIC METHOD &amp; PROCESS</p>
+                        <h2>Learning Roadmap</h2>
+                    </div>
+                    <span class="small-label" id="overall-count">
+                        0 / 18 COMPLETED
+                    </span>
+                </div>
+
+                <div class="overall-track">
+                    <div id="overall-progress"></div>
+                </div>
+
+                <div class="roadmap-list">
+
+                    <article class="roadmap-card interactive-card" data-stage="1">
+                        <div class="stage-number">01</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Basic Prerequisites</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Terms, notation, units &amp; prior knowledge.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Review basic terminology</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Understand symbols and notation</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Check prerequisite knowledge</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card interactive-card" data-stage="2">
+                        <div class="stage-number">02</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Conceptual Understanding</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Meaning, intuition, examples &amp; explanations.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Explain the concept in my own words</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Explore examples and counterexamples</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Connect the concept to prior knowledge</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card interactive-card" data-stage="3">
+                        <div class="stage-number">03</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Derivations &amp; Proofs</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Origins of formulas, assumptions &amp; limitations.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Understand where the formula comes from</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Follow the derivation step by step</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Identify assumptions and limitations</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card interactive-card" data-stage="4">
+                        <div class="stage-number">04</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Problem Solving</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Basic exercises to multi-concept problems.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Solve basic problems independently</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Practice challenging problems</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Review mistakes and explain solutions</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card interactive-card" data-stage="5">
+                        <div class="stage-number">05</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Real-World Applications</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Connect theory with real systems and phenomena.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Find a real-world application</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Build a simple mathematical model</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Evaluate assumptions and results</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card interactive-card" data-stage="6">
+                        <div class="stage-number">06</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Projects &amp; Integration</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Apply knowledge through software and projects.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Build a small practical project</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Integrate theory with programming</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Test, document and improve the project</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>BUILD KNOWLEDGE. TEST. APPLY.</span>
+                <button id="reset-progress" class="reset-button" type="button">
+                    RESET CHECKLIST
+                </button>
+                <span>COSMIC LEARNING SYSTEM // V.02</span>
+            </footer>
+        </div>
+
+        <!-- =========================================================
+             MATHEMATICS SUBJECT PANEL
+        ========================================================= -->
+        <div class="math-subject" id="math-subject-panel">
+            <article class="fsubject-container">
+                <div class="subject-detail-header">
+                    <div>
+                        <p class="eyebrow">MATHEMATICS // SECTOR 01</p>
+                        <h3>Mathematics Syllabus</h3>
+                    </div>
+                    <div class="detail-header-actions">
+                        <div class="panel-live-telemetry">
+                            <span>SYNC:</span>
+                            <strong id="math-panel-percent">0%</strong>
+                        </div>
+                        <button type="button" class="back-button">← BACK TO OBSERVATORY</button>
+                    </div>
+                </div>
+                <p class="subject-detail-description">Explore the mathematical syllabus and check off completed analytical coordinates.</p>
+
+                <section class="syllabus-section">
+                    <h4>Phase E</h4>
+                    <div class="subject-grid-math">
+                        <article class="subject-container interactive-card">
+                            <p class="material">ADVANCED ALGEBRA AND FUNCTIONS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Exponents</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Logarithms</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Quadratic functions</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Non-linear polynomial modeling</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">BASIC 2D &amp; 3D VECTORS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Vector notation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Vector operations</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Vector components</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Orthogonal projections</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">ANALYTICAL TRIGONOMETRY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Sine and cosine</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Tangent</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Polar to Cartesian coordinates</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Double-angle identities</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">STATISTICS AND PROBABILITY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Normal distribution</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Standard deviation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Variance</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Discrete probability</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>Phase F</h4>
+                    <div class="subject-grid-math">
+                        <article class="subject-container interactive-card">
+                            <p class="material">MATRICES AND TRANSFORMATIONS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Matrix operations</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Determinants</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Inverses</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>3D SO(3) rotation matrices</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">CALCULUS: DERIVATIVES</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Instantaneous rate of change</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Chain rule</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Basic implicit differentiation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Partial derivatives</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">CALCULUS: INTEGRALS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Riemann integrals</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Definite and indefinite integrals</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Euler numerical integration</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">3D ANALYTICAL GEOMETRY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Spatial vectors</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Equations of lines and planes in 3D</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Euclidean distance</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>University Enrichment</h4>
+                    <div class="subject-grid-math">
+                        <article class="subject-container interactive-card">
+                            <p class="material">DIFFERENTIAL EQUATIONS (ODE)</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Linear first- and second-order ODEs</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Spring damping system models</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">NUMERICAL COMPUTATIONAL METHODS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Fourth-order Runge-Kutta (RK4)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Newton-Raphson roots</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">CONTROL ALGORITHMS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Proportional-integral-derivative controllers</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Closed-loop error minimization</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">ADVANCED ALGEBRA: QUATERNIONS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Hypercomplex numbers: w + xi + yj + zk</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>SLERP operations</span></label>
+                        </article>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <!-- =========================================================
+             PHYSICS SUBJECT PANEL
+        ========================================================= -->
+        <div class="phy-subject" id="phy-subject-panel">
+            <article class="gsubject-container">
+                <div class="subject-detail-header">
+                    <div>
+                        <p class="eyebrow">PHYSICS // SECTOR 02</p>
+                        <h3>Physics Syllabus</h3>
+                    </div>
+                    <div class="detail-header-actions">
+                        <div class="panel-live-telemetry">
+                            <span>SYNC:</span>
+                            <strong id="physics-panel-percent">0%</strong>
+                        </div>
+                        <button type="button" class="back-button">← BACK TO OBSERVATORY</button>
+                    </div>
+                </div>
+                <p class="subject-detail-description">Explore the astrophysics &amp; mechanics syllabus and check off completed physical models.</p>
+
+                <section class="syllabus-section">
+                    <h4>Phase E</h4>
+                    <div class="subject-grid-physics">
+                        <article class="subject-container interactive-card">
+                            <p class="material">MEASUREMENT &amp; FORCE VECTORS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Uncertainty of measuring instruments</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Dimensional analysis</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Resultant 3D forces</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Component decomposition</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">KINEMATICS OF UNIFORMLY ACCELERATED &amp; PARABOLIC MOTION</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Uniformly accelerated linear motion</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>2D projectile trajectories</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Centripetal acceleration</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">NEWTON'S LAWS OF MOTION</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Newton's first, second and third laws</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Static and kinetic friction</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Free body diagrams (FBD)</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">UNIVERSAL GRAVITATION &amp; KEPLER'S LAWS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Newton's law of gravitation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Gravitational acceleration varies with altitude</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Kepler's laws I, II, III</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>Phase F</h4>
+                    <div class="subject-grid-physics">
+                        <article class="subject-container interactive-card">
+                            <p class="material">FLUID STATICS &amp; DYNAMICS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Continuity equation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Bernoulli's law</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Fluid viscosity</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Reynolds number</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">ROTATIONAL DYNAMICS &amp; RIGID BODIES</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Torque (τ)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Body moment of inertia (I)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Angular momentum</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Gyroscope precession</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">WORK, ENERGY &amp; MOMENTUM</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Law of conservation of mechanical energy</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Impulse collision</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Rocket mass changes</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">THERMODYNAMICS &amp; IDEAL GASES</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Ideal gas equation (PV = nRT)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Brayton cycle gas turbine</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Thermal efficiency</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>University Enrichment</h4>
+                    <div class="subject-grid-physics">
+                        <article class="subject-container interactive-card">
+                            <p class="material">ELECTROMAGNETIC WAVES &amp; DOPPLER EFFECT</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Electromagnetic spectrum</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Doppler frequency (Δf/f = v/c)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Radar signal reflection</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">SPECIAL AND GENERAL RELATIVITY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Kinematic time dilation (speed effect)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Einstein's spacetime curvature</span></label>
+                        </article>
+                        <article class="subject-container interactive-card">
+                            <p class="material">RADIATION &amp; PARTICLE PHYSICS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>High-energy cosmic rays</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Ionization semi-conductors</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Solar flares (CMEs)</span></label>
+                        </article>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <!-- =========================================================
+             PROGRAMMING SUBJECT PANEL
+        ========================================================= -->
+        <div class="programming-subject" id="programming-subject-panel">
+            <article class="psubject-container">
+                <div class="subject-detail-header">
+                    <div>
+                        <p class="eyebrow">PROGRAMMING // SECTOR 03</p>
+                        <h3>Programming Syllabus</h3>
+                    </div>
+                    <div class="detail-header-actions">
+                        <div class="panel-live-telemetry">
+                            <span>SYNC:</span>
+                            <strong id="programming-panel-percent">0%</strong>
+                        </div>
+                        <button type="button" class="back-button">← BACK TO OBSERVATORY</button>
+                    </div>
+                </div>
+                <p class="subject-detail-description">Add your own computational modules and check them off as you deploy them.</p>
+
+                <section class="syllabus-section">
+                    <h4>My Syllabus</h4>
+                    <div class="subject-grid-program">
+                        <article class="subject-container interactive-card">
+                            <p class="material">PROGRAMMING TASKS</p>
+                            <div class="syllabus-topic">
+                                <input type="text" class="syllabus-topic-title" placeholder="Add Title" aria-label="Title for programming syllabus">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 1 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 01" aria-label="Syllabus task 1">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 2 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 02" aria-label="Syllabus task 2">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 3 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 03" aria-label="Syllabus task 3">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 4 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 04" aria-label="Syllabus task 4">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 5 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 05" aria-label="Syllabus task 5">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 6 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 06" aria-label="Syllabus task 6">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 7 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 07" aria-label="Syllabus task 7">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 8 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 08" aria-label="Syllabus task 8">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 9 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 09" aria-label="Syllabus task 9">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 10 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 10" aria-label="Syllabus task 10">
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+    </div>
+
+    <!-- CUSTOM SCI-FI CONFIRMATION MODAL (REPLACES NATIVE CONFIRM) -->
+    <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <p class="eyebrow">SYSTEM WARNING // TELEMETRY PURGE</p>
+            <h3 id="modal-title">Reset All Progress?</h3>
+            <p>This will clear all roadmap stages and syllabus telemetry across Mathematics, Physics, and Programming. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn" id="cancel-reset">ABORT</button>
+                <button type="button" class="modal-btn confirm-danger" id="confirm-reset">CONFIRM PURGE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. DOM REFERENCES & STORAGE KEYS
+        ========================================================= */
+        const clock = document.getElementById("clock");
+        const dateDisplay = document.getElementById("date");
+        const themeToggle = document.getElementById("theme-toggle");
+        const warpBtn = document.getElementById("warp-btn");
+        const dashboardContainer = document.querySelector(".container");
+        const mathSubjectPanel = document.getElementById("math-subject-panel");
+        const physicsSubjectPanel = document.getElementById("phy-subject-panel");
+        const programmingSubjectPanel = document.getElementById("programming-subject-panel");
+
+        const checkboxes = [
+            ...document.querySelectorAll(".task input[type='checkbox']")
+        ];
+
+        const subcheckboxes = [
+            ...document.querySelectorAll(".syllabus-task input[type='checkbox']")
+        ];
+
+        const mathSyllabusTasks = [
+            ...document.querySelectorAll(".subject-grid-math .syllabus-task")
+        ];
+
+        const physicsSyllabusTasks = [
+            ...document.querySelectorAll(".subject-grid-physics .syllabus-task")
+        ];
+
+        const programmingCheckboxes = [
+            ...document.querySelectorAll(".subject-grid-program .syllabus-task input[type='checkbox']")
+        ];
+
+        const programmingTopicInputs = [
+            ...document.querySelectorAll(".subject-grid-program .syllabus-topic-input")
+        ];
+
+        const programmingTopicTitle = document.querySelector(".syllabus-topic-title");
+
+        const roadmapCards = [
+            ...document.querySelectorAll(".roadmap-card")
+        ];
+
+        const STORAGE_KEY = "learning-dashboard-progress";
+        const MATH_STORAGE_KEY = "learning-dashboard-math-syllabus";
+        const PHYSICS_STORAGE_KEY = "learning-dashboard-physics-syllabus";
+        const PROGRAMMING_STORAGE_KEY = "learning-dashboard-programming-syllabus";
+        const PROGRAMMING_TITLE_KEY = "learning-dashboard-programming-title";
+        const THEME_KEY = "learning-dashboard-theme";
+
+        /* =========================================================
+           2. MISSION CLOCK & DATE
+        ========================================================= */
+        function updateClock() {
+            const now = new Date();
+
+            clock.textContent = now.toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            dateDisplay.textContent = now.toLocaleDateString("en-US", {
+                weekday: "long",
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        /* =========================================================
+           3. SAVE & LOAD CHECKLISTS (ROADMAP + ALL SUBJECTS)
+        ========================================================= */
+        function saveProgress() {
+            const progress = checkboxes.map(box => box.checked);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+                if (!Array.isArray(saved)) return;
+
+                checkboxes.forEach((box, index) => {
+                    box.checked = saved[index] === true;
+                });
+            } catch (error) {
+                console.warn("Could not load saved progress.", error);
+            }
+        }
+
+        function saveSubjectCheckboxes() {
+            const mathBoxes = mathSyllabusTasks.flatMap(task => [...task.querySelectorAll("input[type='checkbox']")]);
+            const physicsBoxes = physicsSyllabusTasks.flatMap(task => [...task.querySelectorAll("input[type='checkbox']")]);
+
+            localStorage.setItem(MATH_STORAGE_KEY, JSON.stringify(mathBoxes.map(b => b.checked)));
+            localStorage.setItem(PHYSICS_STORAGE_KEY, JSON.stringify(physicsBoxes.map(b => b.checked)));
+        }
+
+        function loadSubjectCheckboxes() {
+            try {
+                const mathBoxes = mathSyllabusTasks.flatMap(task => [...task.querySelectorAll("input[type='checkbox']")]);
+                const physicsBoxes = physicsSyllabusTasks.flatMap(task => [...task.querySelectorAll("input[type='checkbox']")]);
+
+                const savedMath = JSON.parse(localStorage.getItem(MATH_STORAGE_KEY) || "null");
+                if (Array.isArray(savedMath)) {
+                    mathBoxes.forEach((box, i) => {
+                        box.checked = savedMath[i] === true;
+                    });
+                }
+
+                const savedPhysics = JSON.parse(localStorage.getItem(PHYSICS_STORAGE_KEY) || "null");
+                if (Array.isArray(savedPhysics)) {
+                    physicsBoxes.forEach((box, i) => {
+                        box.checked = savedPhysics[i] === true;
+                    });
+                }
+            } catch (error) {
+                console.warn("Could not load subject syllabus progress.", error);
+            }
+        }
+
+        /* =========================================================
+           4. UPDATE ROADMAP & SUBJECT PROGRESS PERCENTAGES
+        ========================================================= */
+        function updateDashboard() {
+            let completedTasks = 0;
+
+            roadmapCards.forEach(card => {
+                const tasks = [...card.querySelectorAll(".task input")];
+                const completed = tasks.filter(task => task.checked).length;
+                completedTasks += completed;
+
+                const status = card.querySelector(".stage-status");
+                card.classList.remove("completed", "in-progress");
+
+                if (completed === tasks.length) {
+                    status.textContent = "COMPLETED";
+                    card.classList.add("completed");
+                } else if (completed > 0) {
+                    status.textContent = "IN PROGRESS";
+                    card.classList.add("in-progress");
+                } else {
+                    status.textContent = "NOT STARTED";
+                }
+            });
+
+            const totalTasks = checkboxes.length;
+            const percentage = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+            document.getElementById("overall-progress").style.width = `${percentage}%`;
+            document.getElementById("overall-count").textContent = `${completedTasks} / ${totalTasks} COMPLETED`;
+
+            updateFocus();
+        }
+
+        function updateMathProgress() {
+            const mathCheckboxes = mathSyllabusTasks.flatMap(task => [
+                ...task.querySelectorAll("input[type='checkbox']")
+            ]);
+            const completedSubtasks = mathCheckboxes.filter(task => task.checked).length;
+            const percentage = mathCheckboxes.length
+                ? Math.round((completedSubtasks / mathCheckboxes.length) * 100)
+                : 0;
+
+            document.getElementById("math-progress").style.width = `${percentage}%`;
+            document.querySelector(".subject-percent[data-subject='math']").textContent = `${percentage}%`;
+            const panelPercent = document.getElementById("math-panel-percent");
+            if (panelPercent) panelPercent.textContent = `${percentage}%`;
+        }
+
+        function updatePhysicsProgress() {
+            const physicsCheckboxes = physicsSyllabusTasks.flatMap(task => [
+                ...task.querySelectorAll("input[type='checkbox']")
+            ]);
+            const completedSubtasks = physicsCheckboxes.filter(task => task.checked).length;
+            const percentage = physicsCheckboxes.length
+                ? Math.round((completedSubtasks / physicsCheckboxes.length) * 100)
+                : 0;
+
+            document.getElementById("physics-progress").style.width = `${percentage}%`;
+            document.querySelector(".subject-percent[data-subject='physics']").textContent = `${percentage}%`;
+            const panelPercent = document.getElementById("physics-panel-percent");
+            if (panelPercent) panelPercent.textContent = `${percentage}%`;
+        }
+
+        function updateProgrammingProgress() {
+            const completedTasks = programmingCheckboxes.filter(task => task.checked).length;
+            const percentage = programmingCheckboxes.length
+                ? Math.round((completedTasks / programmingCheckboxes.length) * 100)
+                : 0;
+
+            document.getElementById("programming-progress").style.width = `${percentage}%`;
+            document.querySelector(".subject-percent[data-subject='programming']").textContent = `${percentage}%`;
+            const panelPercent = document.getElementById("programming-panel-percent");
+            if (panelPercent) panelPercent.textContent = `${percentage}%`;
+        }
+
+        function saveProgrammingProgress() {
+            const progress = programmingTopicInputs.map((input, index) => ({
+                topic: input.value,
+                completed: programmingCheckboxes[index].checked
+            }));
+
+            localStorage.setItem(PROGRAMMING_STORAGE_KEY, JSON.stringify(progress));
+            if (programmingTopicTitle) {
+                localStorage.setItem(PROGRAMMING_TITLE_KEY, programmingTopicTitle.value);
+            }
+        }
+
+        function loadProgrammingProgress() {
+            try {
+                const savedTitle = localStorage.getItem(PROGRAMMING_TITLE_KEY);
+                if (savedTitle && programmingTopicTitle) {
+                    programmingTopicTitle.value = savedTitle;
+                }
+
+                const saved = JSON.parse(localStorage.getItem(PROGRAMMING_STORAGE_KEY) || "null");
+                if (!Array.isArray(saved)) return;
+
+                saved.forEach((task, index) => {
+                    if (index >= programmingTopicInputs.length || !task || typeof task !== "object") {
+                        return;
+                    }
+                    if (typeof task.topic === "string") {
+                        programmingTopicInputs[index].value = task.topic;
+                    }
+                    programmingCheckboxes[index].checked = task.completed === true;
+                });
+            } catch (error) {
+                console.warn("Could not load saved programming syllabus.", error);
+            }
+        }
+
+        function resizeProgrammingTopicTitle() {
+            if (!programmingTopicTitle) return;
+
+            const context = document.createElement("canvas").getContext("2d");
+            if (!context) return;
+
+            const styles = getComputedStyle(programmingTopicTitle);
+            context.font = styles.font;
+            const title = programmingTopicTitle.value || programmingTopicTitle.placeholder;
+            programmingTopicTitle.style.width = `${Math.ceil(context.measureText(title).width + 6)}px`;
+        }
+
+        /* =========================================================
+           5. CURRENT FOCUS & ACTIVE STAGE JUMP
+        ========================================================= */
+        let currentFocusCard = null;
+
+        function updateFocus() {
+            const focusTitle = document.getElementById("focus-title");
+            const focusDescription = document.getElementById("focus-description");
+            const focusStatus = document.getElementById("focus-status");
+
+            const activeStage = [...roadmapCards].reverse().find(card => {
+                const tasks = [...card.querySelectorAll(".task input[type='checkbox']")];
+                const completedTasks = tasks.filter(task => task.checked).length;
+                return completedTasks > 0 && completedTasks < tasks.length;
+            });
+
+            const focusStage = activeStage || roadmapCards.find(card =>
+                [...card.querySelectorAll(".task input[type='checkbox']")].some(task => !task.checked)
+            );
+
+            const nextTask = focusStage
+                ? [...focusStage.querySelectorAll(".task input[type='checkbox']")].find(task => !task.checked)
+                : null;
+
+            if (!nextTask) {
+                currentFocusCard = roadmapCards[roadmapCards.length - 1];
+                focusTitle.textContent = "All mission stages completed!";
+                focusDescription.textContent = "Review what you learned or launch a new research milestone.";
+                focusStatus.textContent = "ROADMAP COMPLETED";
+                return;
+            }
+
+            const card = nextTask.closest(".roadmap-card");
+            currentFocusCard = card;
+            const stageTitle = card.querySelector("h3").textContent;
+            const taskTitle = nextTask.nextElementSibling.textContent;
+
+            focusTitle.textContent = taskTitle;
+            focusDescription.textContent = `Current stage: ${stageTitle}`;
+            focusStatus.textContent = "READY TO LEARN";
+        }
+
+        document.getElementById("focus-scanner").addEventListener("click", () => {
+            if (currentFocusCard) {
+                currentFocusCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                currentFocusCard.classList.remove("target-highlight");
+                void currentFocusCard.offsetWidth;
+                currentFocusCard.classList.add("target-highlight");
+            }
+        });
+
+        /* =========================================================
+           6. QUANTUM BURST PARTICLE EFFECT ON CHECKBOX CHECK
+        ========================================================= */
+        function spawnQuantumBurst(element, color = "#00f2fe") {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement("span");
+                particle.className = "quantum-particle";
+                const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+                const distance = 22 + Math.random() * 26;
+                particle.style.left = `${centerX}px`;
+                particle.style.top = `${centerY}px`;
+                particle.style.background = color;
+                particle.style.boxShadow = `0 0 8px ${color}`;
+                particle.style.setProperty("--tx", `${Math.cos(angle) * distance}px`);
+                particle.style.setProperty("--ty", `${Math.sin(angle) * distance}px`);
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 650);
+            }
+        }
+
+        checkboxes.forEach(box => {
+            box.addEventListener("change", () => {
+                if (box.checked) spawnQuantumBurst(box, "#00f2fe");
+                saveProgress();
+                updateDashboard();
+            });
+        });
+
+        subcheckboxes.forEach(box => {
+            box.addEventListener("change", () => {
+                if (box.checked) {
+                    const isPhysics = box.closest(".subject-grid-physics");
+                    const isProgram = box.closest(".subject-grid-program");
+                    const burstColor = isPhysics ? "#a855f7" : isProgram ? "#10b981" : "#00f2fe";
+                    spawnQuantumBurst(box, burstColor);
+                }
+
+                updateMathProgress();
+                updatePhysicsProgress();
+                updateProgrammingProgress();
+                saveSubjectCheckboxes();
+
+                if (box.closest(".subject-grid-program")) {
+                    saveProgrammingProgress();
+                }
+            });
+        });
+
+        programmingTopicInputs.forEach(input => {
+            input.addEventListener("input", saveProgrammingProgress);
+        });
+
+        programmingTopicTitle?.addEventListener("input", () => {
+            resizeProgrammingTopicTitle();
+            saveProgrammingProgress();
+        });
+        window.addEventListener("resize", resizeProgrammingTopicTitle);
+
+        /* =========================================================
+           7. THEME TOGGLE (DEEP SPACE DARK DEFAULT / SOLAR LAB LIGHT)
+        ========================================================= */
+        function applyTheme(theme) {
+            const isLight = theme === "light";
+            document.body.classList.toggle("light", isLight);
+
+            themeToggle.textContent = isLight ? "◐" : "☀";
+            themeToggle.setAttribute(
+                "aria-label",
+                isLight ? "Switch to Deep Space dark mode" : "Switch to Solar Lab light mode"
+            );
+
+            localStorage.setItem(THEME_KEY, theme);
+        }
+
+        const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", () => {
+            const isLight = document.body.classList.contains("light");
+            applyTheme(isLight ? "dark" : "light");
+        });
+
+        /* =========================================================
+           8. SUBJECT NAVIGATION
+        ========================================================= */
+        function showMathSubject() {
+            if (!dashboardContainer || !mathSubjectPanel) return;
+            dashboardContainer.style.display = "none";
+            physicsSubjectPanel.classList.remove("is-visible");
+            programmingSubjectPanel.classList.remove("is-visible");
+            mathSubjectPanel.classList.add("is-visible");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function hideMathSubject() {
+            if (!dashboardContainer || !mathSubjectPanel) return;
+            mathSubjectPanel.classList.remove("is-visible");
+            dashboardContainer.style.display = "block";
+        }
+
+        function showPhysicsSubject() {
+            if (!dashboardContainer || !physicsSubjectPanel) return;
+            dashboardContainer.style.display = "none";
+            mathSubjectPanel.classList.remove("is-visible");
+            programmingSubjectPanel.classList.remove("is-visible");
+            physicsSubjectPanel.classList.add("is-visible");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function hidePhysicsSubject() {
+            if (!dashboardContainer || !physicsSubjectPanel) return;
+            physicsSubjectPanel.classList.remove("is-visible");
+            dashboardContainer.style.display = "block";
+        }
+
+        function showProgrammingSubject() {
+            if (!dashboardContainer || !programmingSubjectPanel) return;
+            dashboardContainer.style.display = "none";
+            mathSubjectPanel.classList.remove("is-visible");
+            physicsSubjectPanel.classList.remove("is-visible");
+            programmingSubjectPanel.classList.add("is-visible");
+            resizeProgrammingTopicTitle();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function hideProgrammingSubject() {
+            if (!dashboardContainer || !programmingSubjectPanel) return;
+            programmingSubjectPanel.classList.remove("is-visible");
+            dashboardContainer.style.display = "block";
+        }
+
+        document.querySelectorAll(".subject-link").forEach(button => {
+            button.addEventListener("click", (event) => {
+                event.stopPropagation();
+                const subject = button.dataset.target;
+
+                const descriptions = {
+                    math: "Mathematics: logic, structures & proofs.",
+                    physics: "Physics: models, laws & the universe.",
+                    programming: "Programming: algorithms, systems & projects."
+                };
+
+                document.getElementById("focus-title").textContent =
+                    button.closest(".subject-card").querySelector("h3").textContent;
+                document.getElementById("focus-description").textContent = descriptions[subject];
+                document.getElementById("focus-status").textContent = "SUBJECT SELECTED";
+
+                if (subject === "math") {
+                    showMathSubject();
+                } else if (subject === "physics") {
+                    showPhysicsSubject();
+                } else if (subject === "programming") {
+                    showProgrammingSubject();
+                }
+            });
+        });
+
+        document.querySelector(".subject-card.subject-card1").addEventListener("click", showMathSubject);
+        document.querySelector(".subject-card.subject-card2").addEventListener("click", showPhysicsSubject);
+        document.querySelector(".subject-card.subject-card3").addEventListener("click", showProgrammingSubject);
+
+        document.querySelectorAll(".back-button").forEach(button => {
+            button.addEventListener("click", () => {
+                hideMathSubject();
+                hidePhysicsSubject();
+                hideProgrammingSubject();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        });
+
+        /* =========================================================
+           9. CUSTOM MODAL FOR RESETTING PROGRESS
+        ========================================================= */
+        const resetModal = document.getElementById("reset-modal");
+        const cancelResetBtn = document.getElementById("cancel-reset");
+        const confirmResetBtn = document.getElementById("confirm-reset");
+
+        document.getElementById("reset-progress").addEventListener("click", () => {
+            resetModal.classList.add("is-open");
+        });
+
+        cancelResetBtn.addEventListener("click", () => {
+            resetModal.classList.remove("is-open");
+        });
+
+        resetModal.addEventListener("click", (e) => {
+            if (e.target === resetModal) {
+                resetModal.classList.remove("is-open");
+            }
+        });
+
+        confirmResetBtn.addEventListener("click", () => {
+            checkboxes.forEach(box => { box.checked = false; });
+            subcheckboxes.forEach(box => { box.checked = false; });
+            programmingTopicInputs.forEach(input => { input.value = ""; });
+            if (programmingTopicTitle) programmingTopicTitle.value = "";
+
+            saveProgress();
+            saveSubjectCheckboxes();
+            saveProgrammingProgress();
+            updateDashboard();
+            updateMathProgress();
+            updatePhysicsProgress();
+            updateProgrammingProgress();
+            resizeProgrammingTopicTitle();
+
+            resetModal.classList.remove("is-open");
+        });
+
+        /* =========================================================
+           10. INTERACTIVE HOVER EFFECTS (SPOTLIGHT & 3D TILT)
+        ========================================================= */
+        const interactiveCards = document.querySelectorAll(".interactive-card");
+
+        interactiveCards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty("--mouse-x", `${x}px`);
+                card.style.setProperty("--mouse-y", `${y}px`);
+
+                // Subtle 3D tilt specifically for the 3 primary Subject Cards
+                if (card.classList.contains("subject-card")) {
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5.5;
+                    const rotateY = ((x - centerX) / centerX) * 5.5;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`;
+                }
+            });
+
+            card.addEventListener("mouseleave", () => {
+                if (card.classList.contains("subject-card")) {
+                    card.style.transform = "";
+                }
+            });
+        });
+
+        /* =========================================================
+           11. INTERACTIVE STARFIELD & SCIENCE CONSTELLATION CANVAS
+        ========================================================= */
+        const canvas = document.getElementById("space-canvas");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+        let mouse = { x: -9999, y: -9999 };
+        let warpMultiplier = 1;
+        let targetWarp = 1;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            const count = Math.min(115, Math.floor((canvas.width * canvas.height) / 13000));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.7 + 0.5,
+                vx: (Math.random() - 0.5) * 0.32,
+                vy: (Math.random() - 0.5) * 0.32,
+                alpha: Math.random() * 0.65 + 0.25,
+                pulseSpeed: Math.random() * 0.02 + 0.008,
+                hue: Math.random() > 0.65 ? 190 : Math.random() > 0.35 ? 270 : 160
+            }));
+        }
+
+        window.addEventListener("mousemove", (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener("mouseleave", () => {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+        // Warp Speed Button Interaction
+        let warpTimeout = null;
+        warpBtn.addEventListener("click", () => {
+            targetWarp = 14;
+            warpBtn.classList.add("is-warping");
+            clearTimeout(warpTimeout);
+            warpTimeout = setTimeout(() => {
+                targetWarp = 1;
+                warpBtn.classList.remove("is-warping");
+            }, 1800);
+        });
+
+        function animateSpace() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isLight = document.body.classList.contains("light");
+            warpMultiplier += (targetWarp - warpMultiplier) * 0.08;
+
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+
+                s.x += s.vx * warpMultiplier;
+                s.y += s.vy * warpMultiplier;
+                s.alpha += Math.sin(Date.now() * s.pulseSpeed) * 0.005;
+
+                // Wrap around screen edges
+                if (s.x < 0) s.x = canvas.width;
+                if (s.x > canvas.width) s.x = 0;
+                if (s.y < 0) s.y = canvas.height;
+                if (s.y > canvas.height) s.y = 0;
+
+                // Draw star or warp streak
+                ctx.beginPath();
+                if (warpMultiplier > 2.2) {
+                    ctx.moveTo(s.x, s.y);
+                    ctx.lineTo(s.x - s.vx * warpMultiplier * 3.5, s.y - s.vy * warpMultiplier * 3.5);
+                    ctx.strokeStyle = isLight
+                        ? `hsla(${s.hue}, 85%, 40%, ${Math.min(1, s.alpha)})`
+                        : `hsla(${s.hue}, 95%, 72%, ${Math.min(1, s.alpha)})`;
+                    ctx.lineWidth = s.radius * 1.2;
+                    ctx.stroke();
+                } else {
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = isLight
+                        ? `hsla(${s.hue}, 80%, 38%, ${Math.min(0.75, Math.max(0.2, s.alpha))})`
+                        : `hsla(${s.hue}, 95%, 78%, ${Math.min(0.9, Math.max(0.25, s.alpha))})`;
+                    ctx.fill();
+                }
+
+                // Connect nearby stars to mouse cursor like a Science Constellation
+                const dxMouse = s.x - mouse.x;
+                const dyMouse = s.y - mouse.y;
+                const distMouse = Math.hypot(dxMouse, dyMouse);
+
+                if (distMouse < 165) {
+                    const lineOpacity = (1 - distMouse / 165) * (isLight ? 0.32 : 0.45);
+                    ctx.beginPath();
+                    ctx.moveTo(s.x, s.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.strokeStyle = isLight
+                        ? `rgba(2, 132, 199, ${lineOpacity})`
+                        : `rgba(0, 242, 254, ${lineOpacity})`;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+
+                    // Connect neighbors inside cursor radius
+                    for (let j = i + 1; j < stars.length; j++) {
+                        const s2 = stars[j];
+                        const distStars = Math.hypot(s.x - s2.x, s.y - s2.y);
+                        if (distStars < 95) {
+                            ctx.beginPath();
+                            ctx.moveTo(s.x, s.y);
+                            ctx.lineTo(s2.x, s2.y);
+                            ctx.strokeStyle = isLight
+                                ? `rgba(124, 58, 237, ${(1 - distStars / 95) * 0.22})`
+                                : `rgba(168, 85, 247, ${(1 - distStars / 95) * 0.28})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateSpace);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+        /* =========================================================
+           12. INITIALIZE APPLICATION ON LOAD
+        ========================================================= */
+        window.onload = function () {
+            resizeCanvas();
+            animateSpace();
+            loadProgress();
+            loadSubjectCheckboxes();
+            loadProgrammingProgress();
+            updateDashboard();
+            updateMathProgress();
+            updatePhysicsProgress();
+            updateProgrammingProgress();
+            resizeProgrammingTopicTitle();
+        };
+    </script>
+</body>
+</html>
